@@ -1,0 +1,12 @@
+node_modules
+dist
+api
+design
+specs
+.claude
+CLAUDE.md
+package-lock.json
+src/types/api.ts
+test-results
+playwright-report
+capturas

@@ -1,0 +1,23 @@
+# Dependências (npm ci recria)
+node_modules/
+
+# Gerados por build e testes
+dist/
+coverage/
+test-results/
+playwright-report/
+capturas/
+
+# Configuração local e segredos
+.claude
+.env
+.env.*
+!.env.example
+capturas
+CLAUDE.md
+specs
+design
+
+# Logs e arquivos do sistema
+*.log
+.DS_Store
