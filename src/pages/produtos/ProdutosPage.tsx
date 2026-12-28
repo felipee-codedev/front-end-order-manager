@@ -100,7 +100,7 @@ export function ProdutosPage() {
             Produtos
           </h1>
           <p className="text-label text-ink-secondary">
-            Catálogo dos produtos disponíveis para revenda
+            Catálogo dos produtos disponíveis
           </p>
         </div>
         <Button compact type="button" onClick={() => open({ kind: 'create' })}>

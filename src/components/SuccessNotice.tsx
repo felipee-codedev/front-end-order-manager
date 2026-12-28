@@ -25,7 +25,7 @@ export function SuccessNotice({ message, onExpire }: SuccessNoticeProps) {
       className="pointer-events-none fixed right-page-mobile-x top-card-pad z-modal tablet:right-page-x"
     >
       {message && (
-        <p className="rounded-control bg-accent p-control-x text-label font-semibold text-surface shadow-modal">
+        <p className="rounded-notice bg-success p-control-x text-label font-semibold text-surface shadow-modal">
           {message}
         </p>
       )}

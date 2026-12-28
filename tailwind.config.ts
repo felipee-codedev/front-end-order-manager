@@ -24,6 +24,7 @@ export default {
       'line-field': '#BDB9AD',
       danger: '#9A2020',
       'danger-surface': '#FDE7E7',
+      success: '#15803D',
       overlay: 'rgb(16 24 40 / 0.5)',
     },
     fontFamily: {
@@ -80,7 +81,7 @@ export default {
       },
       minHeight: { control: '48px', 'control-compact': '44px' },
       maxWidth: { form: '380px', hero: '460px', modal: '600px', confirm: '440px' },
-      borderRadius: { control: '8px', card: '12px', modal: '16px' },
+      borderRadius: { notice: '2px', control: '8px', card: '12px', modal: '16px' },
       outlineWidth: { focus: '2px' },
       outlineOffset: { focus: '1px' },
       minWidth: { table: '640px', touch: '44px' },
