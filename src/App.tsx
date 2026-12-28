@@ -3,6 +3,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { onUnauthorized } from './api/client';
 import { LoginPage } from './pages/login/LoginPage';
 import { PedidosPage } from './pages/pedidos/PedidosPage';
+import { ProdutosPage } from './pages/produtos/ProdutosPage';
+import { AppLayout, PRODUCTS_PATH } from './routes/AppLayout';
 import { RequireAuth } from './routes/RequireAuth';
 import { HOME_PATH, LOGIN_PATH } from './routes/safeNextPath';
 import { expireSession } from './session/session';
@@ -21,7 +23,10 @@ export function App({ queryClient }: { queryClient: QueryClient }) {
       <Routes>
         <Route path={LOGIN_PATH} element={<LoginPage />} />
         <Route element={<RequireAuth />}>
-          <Route path={HOME_PATH} element={<PedidosPage />} />
+          <Route element={<AppLayout />}>
+            <Route path={HOME_PATH} element={<PedidosPage />} />
+            <Route path={PRODUCTS_PATH} element={<ProdutosPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<Navigate to={HOME_PATH} replace />} />
       </Routes>

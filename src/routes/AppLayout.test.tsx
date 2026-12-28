@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, test } from 'vitest';
-import { App, createQueryClient } from '../../App';
-import { json, stubApi } from '../../test/api';
+import { App, createQueryClient } from '../App';
+import { json, stubApi } from '../test/api';
 
 const LOGOUT = '/api/v1/auth/logout';
 
