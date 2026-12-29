@@ -4,7 +4,7 @@ import type {
   ResellerInput,
   ResellerState,
 } from '../../api/resellers';
-import { isCpf, isPhone, isValidCpf, onlyDigits } from '../../format/documents';
+import { isCpf, isPhone, onlyDigits } from '../../format/documents';
 
 export type ResellerField = keyof ResellerInput;
 export type FieldErrors = Partial<Record<ResellerField, string>>;
@@ -88,7 +88,6 @@ export function readResellerForm(
   if (!name) errors.name = 'Informe o nome completo.';
   if (!cpf) errors.cpf = 'Informe o CPF.';
   else if (!isCpf(cpf)) errors.cpf = INVALID.cpf;
-  else if (!isValidCpf(cpf)) errors.cpf = 'CPF inválido. Confira os números.';
   if (!phone) errors.phone = 'Informe o WhatsApp.';
   else if (!isPhone(phone)) errors.phone = INVALID.phone;
   if (!email) errors.email = 'Informe o e-mail.';

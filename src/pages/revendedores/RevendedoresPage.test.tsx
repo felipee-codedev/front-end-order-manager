@@ -6,22 +6,11 @@ import { App, createQueryClient } from '../../App';
 import type { Reseller } from '../../api/resellers';
 import { json, stubApi } from '../../test/api';
 
-/** CPF fictício com dígitos verificadores corretos. */
-function makeCpf(id: number): string {
-  let digits = String(id).padStart(9, '0');
-  while (digits.length < 11) {
-    const weight = digits.length + 1;
-    const sum = [...digits].reduce((total, digit, i) => total + Number(digit) * (weight - i), 0);
-    digits += String(((sum * 10) % 11) % 10);
-  }
-  return digits;
-}
-
 /** Dados fictícios. Os de número par são inativos. */
 const makeReseller = (id: number): Reseller => ({
   id,
   name: `Pessoa ${id}`,
-  cpf: makeCpf(id),
+  cpf: String(id).padStart(11, '0'),
   phone: `119${String(id).padStart(8, '0')}`,
   email: `pessoa${id}@example.com`,
   city: 'Curitiba',
@@ -89,7 +78,7 @@ test('mostra os revendedores com telefone formatado e situação, sem CPF', asyn
   const row = await screen.findByRole('row', { name: /Pessoa 1/ });
   expect(row).toHaveTextContent(/Curitiba, PR.*\(11\) 90000-0001.*40%.*Ativo/);
   expect(screen.getByRole('row', { name: /Pessoa 2/ })).toHaveTextContent('Inativo');
-  expect(document.body).not.toHaveTextContent(/00000000191|000\.000\.001-91/);
+  expect(document.body).not.toHaveTextContent(/0{10}1|000\.000\.000-01/);
   expect(screen.getByRole('link', { name: 'Revendedores' })).toHaveAttribute(
     'aria-current',
     'page',
@@ -264,19 +253,6 @@ test('corrigir no meio do CPF não move o cursor; a máscara volta ao sair do ca
   expect(cpf).toHaveValue('912.345.678-90');
 });
 
-test('CPF com dígito verificador errado não chama a API', async () => {
-  const { writes } = backend(0);
-  const user = open();
-  await openNew(user);
-  await fill(user);
-  await user.clear(field('CPF'));
-  await user.type(field('CPF'), '01234567891');
-  await user.click(button('Salvar revendedor'));
-  expect(field('CPF')).toHaveAccessibleDescription('CPF inválido. Confira os números.');
-  expect(field('CPF')).toHaveFocus();
-  expect(writes()).toHaveLength(0);
-});
-
 test('CPF e WhatsApp param em 11 dígitos, no fim e no meio do texto', async () => {
   backend(0);
   const user = open();
@@ -356,7 +332,7 @@ test('editar abre preenchido, com comissão e situação atuais, e envia PUT', a
   const user = open();
   await user.click(await screen.findByRole('button', { name: 'Editar Pessoa 2' }));
   expect(screen.getByRole('dialog', { name: 'Editar revendedor' })).toBeVisible();
-  expect(field('CPF')).toHaveValue('000.000.002-72');
+  expect(field('CPF')).toHaveValue('000.000.000-02');
   expect(field('Cidade')).toHaveValue('Curitiba');
   expect(field('Estado')).toHaveValue('PR');
   expect(field('Comissão')).toHaveValue('40%');
@@ -367,7 +343,7 @@ test('editar abre preenchido, com comissão e situação atuais, e envia PUT', a
   expect(writes()[0]?.[0]).toBe('/api/v1/resellers/2');
   expect(writes()[0]?.[1].method).toBe('PUT');
   expect(JSON.parse(String(writes()[0]?.[1].body))).toMatchObject({
-    cpf: '00000000272',
+    cpf: '00000000002',
     commission: '40%',
     status: true,
   });

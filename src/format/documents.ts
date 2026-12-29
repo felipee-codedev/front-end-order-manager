@@ -24,20 +24,6 @@ export function maskPhone(value: string): string {
 
 export const isCpf = (value: string): boolean => onlyDigits(value).length === 11;
 
-/** Confere os dois dígitos verificadores; recusa também os de um só número repetido. */
-export function isValidCpf(value: string): boolean {
-  const digits = onlyDigits(value);
-  if (!isCpf(digits) || /^(\d)\1+$/.test(digits)) return false;
-  const checkDigit = (length: number) => {
-    const sum = [...digits.slice(0, length)].reduce(
-      (total, digit, index) => total + Number(digit) * (length + 1 - index),
-      0,
-    );
-    return ((sum * 10) % 11) % 10;
-  };
-  return digits.endsWith(`${checkDigit(9)}${checkDigit(10)}`);
-}
-
 export const isPhone = (value: string): boolean => [10, 11].includes(onlyDigits(value).length);
 
 /** Para valores já salvos, com ou sem pontuação. Fora do padrão, aparecem como estão. */
