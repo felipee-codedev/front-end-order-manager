@@ -4,7 +4,6 @@ import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import { Modal, ModalFooter } from '../../components/Modal';
 
-const IN_USE = 'Produto associado a um pedido';
 const GENERIC_FAILURE = 'Não foi possível excluir o produto agora. Tente novamente.';
 
 interface DeleteProductModalProps {
@@ -38,7 +37,7 @@ export function DeleteProductModal({
       const { kind } = productFailure(error);
       if (kind === 'forbidden') onForbidden();
       else if (kind === 'not-found') onNotFound();
-      else setFailure(kind === 'in-use' ? IN_USE : GENERIC_FAILURE);
+      else setFailure(GENERIC_FAILURE);
     } finally {
       inFlight.current = false;
       setDeleting(false);

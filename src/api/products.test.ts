@@ -102,7 +102,6 @@ test.each([
   [400, 'Product code already exists', 'code-taken'],
   [400, 'Code product already exists', 'code-taken'],
   [400, 'Name product already exists', 'name-taken'],
-  [400, 'Cannot delete product with associated order items', 'in-use'],
   [400, 'outro texto', 'unknown'],
   [403, '', 'forbidden'],
   [404, 'Product not found', 'not-found'],

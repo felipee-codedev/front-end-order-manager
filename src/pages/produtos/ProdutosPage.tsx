@@ -99,9 +99,7 @@ export function ProdutosPage() {
           <h1 ref={headingRef} tabIndex={-1} className="text-page-title font-bold outline-none">
             Produtos
           </h1>
-          <p className="text-label text-ink-secondary">
-            Catálogo dos produtos disponíveis
-          </p>
+          <p className="text-label text-ink-secondary">Catálogo dos produtos disponíveis</p>
         </div>
         <Button compact type="button" onClick={() => open({ kind: 'create' })}>
           + Cadastrar produto

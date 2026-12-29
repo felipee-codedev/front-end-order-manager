@@ -105,15 +105,14 @@ export async function deleteProduct(id: number): Promise<void> {
 }
 
 export type ProductFailure =
-  | { kind: 'name-taken' | 'code-taken' | 'in-use' | 'not-found' | 'forbidden' | 'unknown' }
+  | { kind: 'name-taken' | 'code-taken' | 'not-found' | 'forbidden' | 'unknown' }
   | { kind: 'invalid'; fields: (keyof ProductInput)[] };
 
 /** Textos do back end (fora do openapi.json). Se mudarem, a falha vira "unknown". */
-const REASONS = new Map<string, 'name-taken' | 'code-taken' | 'in-use'>([
+const REASONS = new Map<string, 'name-taken' | 'code-taken'>([
   ['Name product already exists', 'name-taken'],
   ['Product code already exists', 'code-taken'],
   ['Code product already exists', 'code-taken'],
-  ['Cannot delete product with associated order items', 'in-use'],
 ]);
 
 const FIELDS = new Map<string, keyof ProductInput>([

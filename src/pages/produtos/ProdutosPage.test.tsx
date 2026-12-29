@@ -258,12 +258,14 @@ test('excluir o último item da página volta uma página', async () => {
   expect(await screen.findByText('Anel 1')).toBeVisible();
 });
 
-test('produto em pedido não é excluído e o motivo aparece', async () => {
-  backend(1, () => json(400, { detail: 'Cannot delete product with associated order items' }));
+test('falha ao excluir mostra mensagem genérica', async () => {
+  backend(1, () => json(500));
   const user = open();
   await user.click(await screen.findByRole('button', { name: 'Excluir Anel 1' }));
   await user.click(button('Excluir'));
-  expect(await screen.findByRole('alert')).toHaveTextContent('Produto associado a um pedido');
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Não foi possível excluir o produto agora. Tente novamente.',
+  );
 });
 
 test.each([
