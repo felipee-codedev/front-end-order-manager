@@ -1739,6 +1739,9 @@
             "type": "boolean",
             "title": "Status"
           },
+          "commission": {
+            "$ref": "#/components/schemas/ResellerCommission"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -1761,6 +1764,7 @@
           "state",
           "address",
           "status",
+          "commission",
           "created_at",
           "updated_at"
         ],

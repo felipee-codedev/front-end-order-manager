@@ -470,6 +470,7 @@ export interface components {
             address: string;
             /** Status */
             status: boolean;
+            commission: components["schemas"]["ResellerCommission"];
             /**
              * Created At
              * Format: date-time

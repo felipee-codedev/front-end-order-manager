@@ -1,30 +1,25 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { Alert } from '../components/Alert';
-import { OrdersIcon, ProductsIcon, SignOutIcon } from '../components/icons';
+import { Avatar } from '../components/Avatar';
+import { OrdersIcon, ProductsIcon, ResellersIcon, SignOutIcon } from '../components/icons';
 import { useSession, useSignOut } from '../session/session';
 import { HOME_PATH } from './safeNextPath';
 
 export const PRODUCTS_PATH = '/produtos';
+export const RESELLERS_PATH = '/revendedores';
 
 const LINKS = [
   { to: HOME_PATH, label: 'Pedidos', Icon: OrdersIcon },
+  { to: RESELLERS_PATH, label: 'Revendedores', Icon: ResellersIcon },
   { to: PRODUCTS_PATH, label: 'Produtos', Icon: ProductsIcon },
 ];
 
 const ITEM =
-  'flex min-h-control-compact min-w-touch items-center gap-cell-x rounded-control px-label-gap text-label focus-visible:outline focus-visible:outline-focus focus-visible:outline-offset-focus focus-visible:outline-accent tablet:px-cell-x';
+  'flex min-h-control-compact min-w-touch shrink-0 items-center justify-center gap-cell-x rounded-control px-field-gap text-label focus-visible:outline focus-visible:outline-focus focus-visible:outline-offset-focus focus-visible:outline-accent tablet:justify-start tablet:px-cell-x';
 /** No tablet o menu é uma faixa só de ícones; o nome continua para leitores de tela. */
 const ITEM_LABEL = 'tablet:sr-only desktop:not-sr-only';
 const ITEM_ICON = 'hidden tablet:block';
-
-function initials(username: string): string {
-  const words = username.split(/[\s._-]+/).filter(Boolean);
-  return words
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join('');
-}
 
 /** Menu e área de conteúdo das telas internas. */
 export function AppLayout() {
@@ -47,14 +42,19 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen tablet:flex">
-      <aside className="sticky top-0 z-nav flex items-center gap-label-gap border-b border-line bg-surface px-nav-pad py-label-gap tablet:h-screen tablet:w-nav-strip tablet:shrink-0 tablet:flex-col tablet:items-stretch tablet:gap-modal-pad tablet:overflow-y-auto tablet:border-b-0 tablet:border-r tablet:px-nav-strip-pad tablet:pb-page-x tablet:pt-modal-pad desktop:w-nav desktop:px-nav-pad">
+      <aside className="sticky top-0 z-nav flex items-center gap-label-gap border-b border-line bg-surface px-cell-x py-label-gap tablet:h-screen tablet:w-nav-strip tablet:shrink-0 tablet:flex-col tablet:items-stretch tablet:gap-modal-pad tablet:overflow-y-auto tablet:border-b-0 tablet:border-r tablet:px-nav-strip-pad tablet:pb-page-x tablet:pt-modal-pad desktop:w-nav desktop:px-nav-pad">
         <p className="text-nav-logo font-bold text-accent tablet:text-center desktop:px-label-gap desktop:text-left">
           <span className="tablet:hidden desktop:inline">Pedix</span>
           <span aria-hidden="true" className="hidden tablet:inline desktop:hidden">
             P
           </span>
         </p>
-        <nav aria-label="Menu principal" className="flex gap-title-gap tablet:flex-col">
+        {/* No celular, os links que não couberem rolam dentro do menu; a página nunca rola.
+            A folga em volta evita cortar o contorno de foco. */}
+        <nav
+          aria-label="Menu principal"
+          className="-m-title-gap flex min-w-0 overflow-x-auto p-title-gap tablet:m-0 tablet:flex-col tablet:gap-title-gap tablet:overflow-x-visible tablet:p-0"
+        >
           {LINKS.map(({ to, label, Icon }) => (
             <NavLink
               key={to}
@@ -87,12 +87,7 @@ export function AppLayout() {
           </button>
           {user && (
             <div className="hidden items-center gap-cell-x tablet:flex tablet:justify-center desktop:justify-start desktop:px-label-gap">
-              <span
-                aria-hidden="true"
-                className="flex size-avatar shrink-0 items-center justify-center rounded-full bg-accent text-caption font-semibold text-surface"
-              >
-                {initials(user.username)}
-              </span>
+              <Avatar name={user.username} />
               <span className="min-w-0 truncate text-caption font-semibold tablet:sr-only desktop:not-sr-only">
                 {user.username}
               </span>

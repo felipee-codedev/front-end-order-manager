@@ -25,6 +25,8 @@ export default {
       danger: '#9A2020',
       'danger-surface': '#FDE7E7',
       success: '#15803D',
+      positive: '#14633A',
+      'positive-surface': '#E1F4E8',
       overlay: 'rgb(16 24 40 / 0.5)',
     },
     fontFamily: {

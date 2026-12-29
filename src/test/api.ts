@@ -12,7 +12,7 @@ export const USER: User = {
 export const json = (status: number, body: unknown = {}) =>
   new Response(JSON.stringify(body), { status });
 
-type ProductsReply = (path: string, init: RequestInit) => Response | Promise<Response>;
+type RouteReply = (path: string, init: RequestInit) => Response | Promise<Response>;
 type Reply = () => Response | Promise<Response>;
 
 /** Rede simulada: o /me responde 401 até o login dar certo. */
@@ -22,7 +22,9 @@ export function stubApi(
     me?: Reply;
     logout?: Reply;
     /** Todas as rotas de /api/v1/products/. */
-    products?: ProductsReply;
+    products?: RouteReply;
+    /** Todas as rotas de /api/v1/resellers/. */
+    resellers?: RouteReply;
     loggedIn?: boolean;
   } = {},
 ) {
@@ -45,6 +47,9 @@ export function stubApi(
       }
       if (path.startsWith('/api/v1/products/') && options.products) {
         return options.products(path, init);
+      }
+      if (path.startsWith('/api/v1/resellers/') && options.resellers) {
+        return options.resellers(path, init);
       }
       throw new Error(`rota não simulada: ${path}`);
     },

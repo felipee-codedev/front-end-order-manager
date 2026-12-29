@@ -24,6 +24,12 @@ export const OrdersIcon = () => (
   </Icon>
 );
 
+export const ResellersIcon = () => (
+  <Icon>
+    <path d="M10 9.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM4 17.2v-.7a4.5 4.5 0 0 1 4.5-4.5h3a4.5 4.5 0 0 1 4.5 4.5v.7" />
+  </Icon>
+);
+
 export const ProductsIcon = () => (
   <Icon>
     <path d="M10 1.8 17.5 6v8L10 18.2 2.5 14V6zM2.5 6l7.5 4.2L17.5 6M10 10.2v8" />

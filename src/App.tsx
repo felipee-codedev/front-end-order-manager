@@ -4,7 +4,8 @@ import { onUnauthorized } from './api/client';
 import { LoginPage } from './pages/login/LoginPage';
 import { PedidosPage } from './pages/pedidos/PedidosPage';
 import { ProdutosPage } from './pages/produtos/ProdutosPage';
-import { AppLayout, PRODUCTS_PATH } from './routes/AppLayout';
+import { RevendedoresPage } from './pages/revendedores/RevendedoresPage';
+import { AppLayout, PRODUCTS_PATH, RESELLERS_PATH } from './routes/AppLayout';
 import { RequireAuth } from './routes/RequireAuth';
 import { HOME_PATH, LOGIN_PATH } from './routes/safeNextPath';
 import { expireSession } from './session/session';
@@ -25,6 +26,7 @@ export function App({ queryClient }: { queryClient: QueryClient }) {
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>
             <Route path={HOME_PATH} element={<PedidosPage />} />
+            <Route path={RESELLERS_PATH} element={<RevendedoresPage />} />
             <Route path={PRODUCTS_PATH} element={<ProdutosPage />} />
           </Route>
         </Route>

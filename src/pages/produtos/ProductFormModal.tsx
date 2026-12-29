@@ -169,7 +169,7 @@ export function ProductFormModal({
           <TextArea
             label="Descrição"
             name="description"
-            placeholder="Detalhes que ajudam a revendedora na venda"
+            placeholder="Detalhes que ajudam o revendedor na venda"
             defaultValue={product?.description ?? undefined}
             error={fieldErrors.description}
             onChange={clearError('description')}
